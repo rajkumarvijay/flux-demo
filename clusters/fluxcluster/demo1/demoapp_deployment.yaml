@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demoapp-dep
+  namespace: demoapp-ns
+  labels:
+    app: demoapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: demoapp 
+  template:
+    metadata:
+      labels:
+        app: demoapp 
+    spec:
+      containers:
+      - name: demoapp
+        image: thinknyx/demoapp:v1
